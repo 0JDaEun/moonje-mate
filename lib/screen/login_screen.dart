@@ -146,8 +146,8 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<UserModel?> getUserInfo(String email) async {
     // Supabase 클라이언트 생성
     final supabaseClient = SupabaseClient(
-        'https://sdncltappldozngyrnhu.supabase.co',
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkbmNsdGFwcGxkb3puZ3lybmh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTE3MTM2MjAsImV4cCI6MjAyNzI4OTYyMH0.g2UQuA4z6T8_KUoAJve-uI4Ps31cD8ZD0s9vKQtTDx0');
+        const String.fromEnvironment('SUPABASE_URL'),
+        const String.fromEnvironment('SUPABASE_ANON_KEY'));
 
     // 사용자 정보 가져오기
     final response =
